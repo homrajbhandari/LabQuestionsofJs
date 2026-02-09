@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Description Change</title>
+    <style>
+        
+        #image-container {
+            display: inline-block;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        img {
+            width: 250px;
+            height: auto;
+            cursor: pointer;
+        }
+        p {
+            margin-top: 15px;
+            font-size: 18px;
+        } 
+    </style>
+</head>
+<body>
+<h2>Hom Raj Bhandari(080BCT-16)</h2>
+<div id="image-container">
+    <img src="car.jpg" 
+         onmouseover="changeDescription('This car is blue !')"
+         onmouseout="changeDescription('This is the car. ')">
+    <p id="description">Hover the image to see the color .</p>
+</div>
+
+<script>
+    function changeDescription(text) {
+        document.getElementById('description').innerText = text;
+    }
+</script>
+
+</body>
+</html>

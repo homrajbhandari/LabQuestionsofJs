@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation Example</title>
+    <script>
+        // Function to validate username
+        function validateUsername() {
+            const username = document.getElementById("username").value;
+            if (username.trim() === "") {
+                alert("Username cannot be empty");
+                return false;
+            }
+            return true;
+        }
+
+        // Function to validate age
+        function validateAge() {
+            const age = document.getElementById("age").value;
+            if (age === "") {
+                alert("Age cannot be empty");
+                return false;
+            }
+            const ageNum = parseInt(age);
+            if (isNaN(ageNum) || ageNum < 8 || ageNum > 60) {
+                alert("Age must be a number between 8 and 60");
+                return false;
+            }
+            return true;
+        }
+
+        // Function to validate password
+        function validatePassword() {
+            const password = document.getElementById("password").value;
+            if (password === "") {
+                alert("Password cannot be empty");
+                return false;
+            }
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters long");
+                return false;
+            }
+            const firstChar = password.charAt(0);
+            const lastChar = password.charAt(password.length - 1);
+            if (!(/[a-zA-Z]/).test(firstChar)) {
+                alert("Password must start with an alphabet");
+                return false;
+            }
+            if (!(/[0-9]/).test(lastChar)) {
+                alert("Password must end with a digit");
+                return false;
+            }
+            return true;
+        }
+
+        // Function to validate the entire form
+        function validateForm() {
+            if (!validateUsername()) return false;
+            if (!validateAge()) return false;
+            if (!validatePassword()) return false;
+            alert("Form submitted successfully!");
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <h2>Hom Raj Bhandari(BCT-16)</h2>
+    <h2>Registration Form</h2>
+    <form onsubmit="return validateForm();">
+        <label for="username">Username:</label><br>
+        <input type="text" id="username" name="username"><br><br>
+
+        <label for="age">Age:</label><br>
+        <input type="number" id="age" name="age"><br><br>
+
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password"><br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>

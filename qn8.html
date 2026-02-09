@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Background Color Change</title>
+</head>
+<body>
+<h2>Hom Raj Bhandari(080BCT-16)</h2>
+<h3>Select Background Color</h3>
+
+<form>
+
+    <input type="radio" name="color" onclick="changeColor('green')"> Green<br>
+    <input type="radio" name="color" onclick="changeColor('red')"> Red<br>
+    <input type="radio" name="color" onclick="changeColor('blue')"> Blue<br>
+    <input type="radio" name="color" onclick="changeColor('black')"> Black<br>
+</form>
+
+<script>
+    function changeColor(color) {
+        document.body.style.backgroundColor = color;
+    }
+</script>
+
+</body>
+</html>

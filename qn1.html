@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic calculator</title>
+    <style>
+        .box
+        {
+            border: 3px solid black;
+            margin: 5%;
+            text-align: center;
+            border-radius: 10px;
+            padding: 20px;
+            width: 400px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Hom Raj Bhandari(080BCT-16)</h2>
+    <div class="box">
+                <h1>Basic Arithmetic Calculator</h1>
+                <input type="number" id="operand1" placeholder="Operand1"><br><br>
+                <input type="number" id="operand2" placeholder="Operand2"><br><br>
+                <button onclick="calculate('add')">Add</button>
+                <button onclick="calculate('sub')">Sub</button>
+                <button onclick="calculate('mul')">Mul</button>
+                <button onclick="calculate('div')">Div</button>
+                <button onclick="calculate('mod')">Mod</button>
+                <br><br>
+                <b>Result:</b><br><br>
+                <input type="text" id="result" readonly>
+    </div>
+
+    <script>
+        function calculate(operation){
+            let op1=parseFloat(document.getElementById('operand1').value);
+            let op2=parseFloat(document.getElementById('operand2').value);
+
+             if (isNaN(op1) || isNaN(op2)) {
+                alert("Please enter valid numbers");
+                return;
+            }
+            let result;
+
+            switch(operation){
+                case 'add':
+                    result=op1+op2;
+                    break;
+                case 'sub':
+                    result=op1-op2;
+                    break;
+                case 'mul':
+                    result=op1*op2;
+                    break;
+                case 'div':
+                    if (op2 === 0) {
+                        alert("Division by zero is not allowed");
+                        return;
+                    }
+                    result=op1/op2;
+                    break;
+                case 'mod':
+                    result=op1%op2;
+                    break;
+
+                
+            }
+            document.getElementById('result').value=result;
+        }
+    </script>
+</body>
+</html>

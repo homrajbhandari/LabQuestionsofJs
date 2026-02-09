@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Clock</title>
+</head>
+<body>
+<h2>Hom Raj Bhandari(080BCT-16)</h2>
+<h2 id="clock"></h2>
+
+<script>
+    function showTime() {
+        const now = new Date();
+
+        let h = now.getHours();
+        let m = now.getMinutes();
+        let s = now.getSeconds();
+
+        // Add leading zero if needed
+        if (h < 10) h = "0" + h;
+        if (m < 10) m = "0" + m;
+        if (s < 10) s = "0" + s;
+
+        document.getElementById("clock").innerHTML = h + ":" + m + ":" + s;
+    }
+
+    setInterval(showTime, 1000);
+    showTime(); // initial call
+</script>
+
+</body>
+</html>

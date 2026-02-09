@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Modal Popup</title>
+    <style>
+        /* The modal background */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.5); /* Black with opacity */
+        }
+
+        /* Modal content box */
+        .modal-content {
+            background-color: #fff;
+            margin: 15% auto; /* 15% from top, centered */
+            padding: 20px;
+            border: 1px solid #888;
+            width: 300px; /* Width of modal */
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        /* Close button */
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<h2>Hom Raj Bhandari(080BCT-16)</h2>
+<h2>Simple Modal Example</h2>
+
+<!-- Button to open modal -->
+<button id="openModalBtn">Open Modal</button>
+
+<!-- The Modal -->
+<div id="myModal" class="modal">
+
+  <!-- Modal content -->
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>Modal Title</h3>
+    <p>This is a simple modal popup.</p>
+  </div>
+
+</div>
+
+<script>
+    // Get modal element
+    const modal = document.getElementById("myModal");
+
+    // Get button that opens the modal
+    const btn = document.getElementById("openModalBtn");
+
+    // Get the <span> element that closes the modal
+    const span = document.querySelector(".close");
+
+    // Open modal when button clicked
+    btn.onclick = function() {
+        modal.style.display = "block";
+    }
+
+    // Close modal when close button clicked
+    span.onclick = function() {
+        modal.style.display = "none";
+    }
+
+    // Close modal when clicking outside modal content
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>

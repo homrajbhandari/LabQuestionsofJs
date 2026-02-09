@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Dialog Boxes</title>
+</head>
+<body>
+<h2>Hom Raj Bhandari(080BCT-16)</h2>
+<script>
+    // Alert dialog box
+    alert("Welcome to JavaScript Dialog Boxes");
+
+    // Confirm dialog box
+    let choice = confirm("Do you want to continue?");
+    if (choice) {
+        document.write("User clicked OK<br>");
+    } else {
+        document.write("User clicked Cancel<br>");
+    }
+
+    // Prompt dialog box
+    let name = prompt("Enter your name:");
+    if (name != null) {
+        document.write("Hello " + name);
+    } else {
+        document.write("No name entered");
+    }
+</script>
+
+</body>
+</html>

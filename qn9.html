@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse Name</title>
+    
+<body>
+<h2>Hom Raj Bhandari(080BCT-16)</h2>
+<h2>Reverse Name Printer</h2>
+
+<!-- Input fields -->
+<input type="text" id="firstName" placeholder="Enter First Name">
+<input type="text" id="lastName" placeholder="Enter Last Name">
+<br>
+<button onclick="printReverseName()">Submit</button>
+
+<!-- Output -->
+<div id="output"></div>
+
+<script>
+    function printReverseName() {
+        // Get input values
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+
+        // Check if inputs are not empty
+        if(firstName === "" || lastName === "") {
+            alert("Please enter both first and last names!");
+            return;
+        }
+
+        // Reverse order and print
+        const reversedName = lastName + " " + firstName;
+        document.getElementById('output').innerText = "Reversed Name: " + reversedName;
+    }
+</script>
+
+</body>
+</html>

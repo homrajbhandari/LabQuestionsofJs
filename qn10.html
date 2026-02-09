@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highlight Long Words</title>
+</head>
+<body>
+<h2>Hom Raj Bhandari(080BCT-16)</h2>
+<h2>Highlight Words Longer Than 8 Characters</h2>
+
+<p id="text">
+    JavaScript is a powerful programming language for developers.
+</p>
+
+<button onclick="highlightLongWords()">Highlight Long Words</button>
+
+<script>
+function highlightLongWords() {
+    const paragraph = document.getElementById('text');
+    const words = paragraph.innerText.split(' '); // Split text into words
+
+    // Map each word: if longer than 8, wrap it in a span with red background
+    const highlightedWords = words.map(word => {
+        // Remove punctuation from word length check
+        const cleanWord = word.replace(/[.,!?;:]/g, '');
+        if(cleanWord.length > 8) {
+            return `<span style="background-color: red;">${word}</span>`;
+        } else {
+            return word;
+        }
+    });
+
+    // Join the words back into a string
+    paragraph.innerHTML = highlightedWords.join(' ');
+}
+</script>
+
+</body>
+</html>

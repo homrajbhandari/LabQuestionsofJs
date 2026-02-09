@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Background Color Changer</title>
+</head>
+<body>
+    <h2>Hom Raj Bhandari(080BCT-016)</h2>
+
+<h2>Background color changes every second</h2>
+
+<script>
+    
+    const colors = ["red", "blue", "green", "yellow", "purple", "orange", "pink"];
+    let index = 0;
+    setInterval(function () {
+        document.body.style.backgroundColor = colors[index];
+        index = (index + 1) % colors.length;
+    }, 1000);
+</script>
+
+</body>
+</html>

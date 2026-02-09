@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator</title>
+    
+    <style>
+.calculator {
+    background: #b8b0b6;
+    padding: 10px;
+    border-radius: 10px;
+    width: 360px;
+}
+
+/* Display + C button */
+.display-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+#display {
+    flex: 1;
+    height: 50px;
+    font-size: 20px;
+    /* padding: 5px; */
+    border: none;
+    background: #c9c1c7;
+}
+
+.clear {
+    width: 80px;
+    height: 50px;
+    font-size: 18px;
+    border: none;
+    background: #c9c1c7;
+    cursor: pointer;
+}
+
+/* Buttons grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+button {
+    height: 50px;
+    font-size: 18px;
+    border: none;
+    background: #c9c1c7;
+    cursor: pointer;
+}
+
+button:active {
+    background: #a9a1a7;
+}
+
+    </style>
+</head>
+<body>
+  <h2>Hom Raj Bhandari(080BCT-016)</h2>
+
+<div class="calculator">
+
+    <!-- Display row -->
+    <div class="display-row">
+        <input type="text" id="display" disabled>
+        <button class="clear" onclick="clearDisplay()">C</button>
+    </div>
+
+    <!-- Buttons -->
+    <div class="buttons">
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button onclick="appendValue('+')">+</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="appendValue('-')">-</button>
+
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button onclick="appendValue('10')">10</button>
+
+        <button onclick="appendValue('0')">0</button>
+        <button onclick="appendValue('*')">*</button>
+        <button onclick="appendValue('/')">/</button>
+        <button onclick="calculate()">=</button>
+    </div>
+
+</div>
+
+<script>
+  let display = document.getElementById("display");
+
+function appendValue(value) {
+    display.value += value;
+}
+
+function clearDisplay() {
+    display.value = "";
+}
+
+function calculate() {
+    try {
+        display.value = eval(display.value);
+    } catch {
+        display.value = "Error";
+    }
+}
+
+</script>
+</body>
+</html>
